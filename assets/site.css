@@ -115,16 +115,22 @@ video.hero-clip { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit
 
 /* ---------- Pay once ---------- */
 .once { padding: clamp(64px, 9vw, 112px) 0; }
-.once-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px 64px; align-items: center; }
+.once-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 28px 40px; align-items: center; }
 .once h2 { font-size: clamp(36px, 4.8vw, 60px); line-height: 1.02; letter-spacing: -.035em; font-weight: 750; }
 .once .sub { color: var(--ink-2); font-size: 19px; margin-top: 16px; max-width: 30em; }
 .price { border-radius: 26px; padding: 30px; background: var(--white); border: 1px solid var(--line-2); box-shadow: 0 1px 2px rgba(21,23,42,.05), 0 24px 50px -28px rgba(21,23,42,.35); }
-.price .tag { display: flex; align-items: baseline; gap: 10px; }
-.price .tag strong { font: 800 64px/1 var(--display); letter-spacing: -.04em; }
-.price .tag span { color: var(--ink-2); font-size: 18px; }
-.price ul { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 12px; }
-.price li { display: flex; gap: 12px; align-items: baseline; font-size: 17px; }
-.price li::before { content: ""; flex: none; width: 12px; height: 7px; border-left: 2.5px solid var(--indigo); border-bottom: 2.5px solid var(--indigo); transform: rotate(-45deg) translateY(-3px); }
+.license { display:grid; grid-template-columns:1fr auto auto; align-items:center; gap:16px; padding:17px 0 }
+.license + .license { border-top:1px solid var(--line-2) }
+.license:first-child { padding-top:0 }
+.license:first-child b, .once a { color:var(--indigo-2) }
+.license b { font:700 19px var(--display) }
+.license small { display:block; font-size:14px; color:var(--ink-2); margin-top:3px }
+.license .amount { text-align:right; font-variant-numeric:tabular-nums }
+.license button { background:#334fe8; color:white; border:0; border-radius:24px; min-height:44px; padding:0 22px; font:600 16px var(--font); cursor:pointer }
+.license button:disabled { background:transparent; color:var(--ink-2); cursor:default; padding:0 }
+.license button:enabled:hover { background:#223dc9 }
+@media(max-width:960px){.once-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.price{padding:20px}.license{grid-template-columns:1fr auto;gap:10px}.license button{grid-column:1/-1}}
 .price .note { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line-2); color: var(--ink-2); font-size: 15px; }
 
 @media (max-width: 760px) {

@@ -6,6 +6,25 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+  const offers = document.querySelectorAll('form.license');
+  if (offers.length) {
+    fetch(new URL('/availability', offers[0].action), {referrerPolicy: 'no-referrer'})
+      .then(response => response.json())
+      .then(plans => {
+        if (!Array.isArray(plans) || !plans.length) return;
+        for (const offer of offers) {
+          const button = offer.querySelector('button');
+          if (!plans.includes(offer.action.split('/').pop())) {
+            button.disabled = true;
+            button.removeAttribute('aria-label');
+            button.textContent = 'Unavailable';
+          }
+          button.hidden = false;
+        }
+        document.getElementById('sales-status').hidden = true;
+      }).catch(() => {}); // Keep the trial available if checkout cannot be reached.
+  }
+
   // "Watch the film" scrolls to the film and plays it with sound.
   var film = document.querySelector('.film video');
   document.querySelectorAll('[data-play-film]').forEach(function (a) {
