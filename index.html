@@ -14,8 +14,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/site.css?v=54f43cc7f7">
-<link rel="stylesheet" href="assets/race.css?v=54f43cc7f7">
+<link rel="stylesheet" href="assets/site.css?v=64e3cde9ab">
+<link rel="stylesheet" href="assets/race.css?v=64e3cde9ab">
 </head>
 <body class="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -123,12 +123,23 @@
 
   <section class="once" id="price">
     <div class="wrap once-grid">
-      <div><h2>Pay once.<br>Paste forever.</h2><p class="sub">Try all features for seven days. No card required. Buy once and activate offline with the code we email you.</p><p class="sub"><a href="downloads/ShotBasket-1.0-68.dmg">Download the free trial</a></p></div>
-      <div class="price">
-        <form class="license" action="https://shotbasket-delivery.shotbasket.workers.dev/buy/founder" method="post"><div><b>Founder</b><small>3 Macs · First 500 licenses</small></div><div class="amount"><b>$9.99</b><small>₺299,99 in Türkiye</small></div><button hidden aria-label="Buy Founder">Buy</button></form><form class="license" action="https://shotbasket-delivery.shotbasket.workers.dev/buy/personal" method="post"><div><b>Personal</b><small>1 Mac</small></div><div class="amount"><b>$9.99</b><small>₺299,99 in Türkiye</small></div><button hidden aria-label="Buy Personal">Buy</button></form><form class="license" action="https://shotbasket-delivery.shotbasket.workers.dev/buy/plus" method="post"><div><b>Personal Plus</b><small>3 Macs</small></div><div class="amount"><b>$16.99</b><small>₺499,99 in Türkiye</small></div><button hidden aria-label="Buy Personal Plus">Buy</button></form><form class="license" action="https://shotbasket-delivery.shotbasket.workers.dev/buy/team" method="post"><div><b>Team</b><small>10 Macs</small></div><div class="amount"><b>$49.99</b><small>₺1.499,99 in Türkiye</small></div><button hidden aria-label="Buy Team">Buy</button></form>
-        <p class="note" id="sales-status" role="status">Purchases are currently unavailable. You can still try ShotBasket free for seven days.</p>
-        <p class="note">One-time payment via Polar. Check your currency and tax at checkout. <a href="support.html#purchase">Licenses and refunds</a></p>
+      <div class="pitch">
+        <img src="assets/icon-256.png" width="94" height="94" alt="ShotBasket">
+        <h2>Pay once.<br><span>Paste forever.</span></h2>
+        <p>Every feature, on every plan. Choose how many Macs you need. Your license arrives by email and works offline.</p>
+        <a class="store" href="downloads/ShotBasket-1.0-68.dmg" download>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+          Download the free trial
+        </a>
       </div>
+      <form class="price" action="https://shotbasket-delivery.shotbasket.workers.dev/buy/founder" method="post">
+        <fieldset><legend>Choose your license</legend>
+        <label class="license"><input type="radio" name="plan" value="founder" checked><span>Founder<em>Launch offer</em><small>3 Macs · First 500 licenses</small></span><strong>$9.99</strong></label><label class="license"><input type="radio" name="plan" value="personal" ><span>Personal<small>1 Mac</small></span><strong>$9.99</strong></label><label class="license"><input type="radio" name="plan" value="plus" ><span>Personal Plus<small>3 Macs</small></span><strong>$16.99</strong></label><label class="license"><input type="radio" name="plan" value="team" ><span>Team<small>10 Macs</small></span><strong>$49.99</strong></label>
+        </fieldset>
+        <button hidden>Buy license</button>
+        <p id="sales-status" role="status">Sales haven’t opened yet. The free trial is available now.</p>
+        <p class="terms">One-time payment via Polar · <a href="support.html#purchase">Licenses &amp; refunds</a></p>
+      </form>
     </div>
   </section>
 
@@ -154,7 +165,7 @@
     <a href="mailto:support@shotbasket.com">support@shotbasket.com</a>
   </div>
 </footer>
-<script src="assets/site.js?v=54f43cc7f7"></script>
+<script src="assets/site.js?v=64e3cde9ab"></script>
 <!-- Cloudflare Web Analytics: cookieless visit counts for shotbasket.com only (the app makes no network connections). --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ce210151caec4ec6bde73e7bf7ab0411"}'></script>
 </body>
 </html>

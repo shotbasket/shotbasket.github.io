@@ -6,23 +6,43 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  const offers = document.querySelectorAll('form.license');
-  if (offers.length) {
-    fetch(new URL('/availability', offers[0].action), {referrerPolicy: 'no-referrer'})
-      .then(response => response.json())
-      .then(plans => {
-        if (!Array.isArray(plans) || !plans.length) return;
-        for (const offer of offers) {
-          const button = offer.querySelector('button');
-          if (!plans.includes(offer.action.split('/').pop())) {
-            button.disabled = true;
-            button.removeAttribute('aria-label');
-            button.textContent = 'Unavailable';
+  const price = document.querySelector('form.price');
+  if (price) {
+    const button = price.querySelector('button');
+    const status = document.getElementById('sales-status');
+    const plans = [...price.querySelectorAll('input[name="plan"]')];
+    const base = new URL('/buy/', price.action);
+    function selectLicense() {
+      const choice = plans.find(input => input.checked && !input.disabled);
+      if (!choice) return;
+      price.action = new URL(choice.value, base).href;
+      button.textContent = 'Buy ' + choice.closest('label').querySelector('span').firstChild.textContent +
+        ' · ' + choice.closest('label').querySelector('strong').textContent;
+    }
+    price.addEventListener('change', selectLicense);
+    price.addEventListener('submit', event => {
+      if (button.hidden || !plans.some(input => input.checked && !input.disabled)) event.preventDefault();
+      else selectLicense();
+    });
+    fetch(new URL('/availability', base), {referrerPolicy: 'no-referrer'})
+      .then(async response => {
+        if (!response.ok) throw Error();
+        const available = await response.json();
+        if (!Array.isArray(available)) throw Error();
+        for (const input of plans) {
+          if (available.length && !available.includes(input.value)) {
+            input.disabled = true;
+            input.checked = false;
+            input.closest('label').querySelector('small').textContent = 'Unavailable';
           }
-          button.hidden = false;
         }
-        document.getElementById('sales-status').hidden = true;
-      }).catch(() => {}); // Keep the trial available if checkout cannot be reached.
+        const first = plans.find(input => !input.disabled);
+        if (!first || !available.length) return;
+        if (!plans.some(input => input.checked)) first.checked = true;
+        selectLicense();
+        button.hidden = false;
+        status.hidden = true;
+      }).catch(() => { status.textContent = 'Checkout is unavailable. Please try again later.'; });
   }
 
   // "Watch the film" scrolls to the film and plays it with sound.
