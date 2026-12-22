@@ -155,9 +155,16 @@ video.hero-clip { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit
   .license em { display:none }
 }
 @media (max-width: 760px) {
-  .nav a.link { display: none; }
+  .nav a.link:not([href="/compare/"], [href="/guides/"]) { display: none; }
+  .nav a.link { padding-inline: 6px; }
+  .nav .brand { padding-right: 0; }
+  .nav .try { margin-left: 0; padding-inline: 12px; }
   .steps { grid-template-columns: 1fr; }
   .eyebrow { font-size: 13px; }
+}
+@media (max-width: 380px) {
+  .nav:has(.link) .brand { width: 26px; overflow: hidden; }
+  .nav .brand img { flex: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }

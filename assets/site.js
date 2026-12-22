@@ -37,7 +37,10 @@
           }
         }
         const first = plans.find(input => !input.disabled);
-        if (!first || !available.length) return;
+        if (!first || !available.length) {
+          status.textContent = 'Licenses aren’t on sale right now. The free trial is available.';
+          return;
+        }
         if (!plans.some(input => input.checked)) first.checked = true;
         selectLicense();
         button.hidden = false;
