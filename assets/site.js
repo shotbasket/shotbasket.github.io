@@ -6,46 +6,22 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  const price = document.querySelector('form.price');
-  if (price) {
-    const button = price.querySelector('button');
-    const status = document.getElementById('sales-status');
-    const plans = [...price.querySelectorAll('input[name="plan"]')];
-    const base = new URL('/buy/', price.action);
-    function selectLicense() {
-      const choice = plans.find(input => input.checked && !input.disabled);
-      if (!choice) return;
-      price.action = new URL(choice.value, base).href;
-      button.textContent = 'Buy ' + choice.closest('label').querySelector('span').firstChild.textContent +
-        ' · ' + choice.closest('label').querySelector('strong').textContent;
-    }
-    price.addEventListener('change', selectLicense);
-    price.addEventListener('submit', event => {
-      if (button.hidden || !plans.some(input => input.checked && !input.disabled)) event.preventDefault();
-      else selectLicense();
-    });
-    fetch(new URL('/availability', base), {referrerPolicy: 'no-referrer'})
-      .then(async response => {
-        if (!response.ok) throw Error();
-        const available = await response.json();
-        if (!Array.isArray(available)) throw Error();
-        for (const input of plans) {
-          if (available.length && !available.includes(input.value)) {
-            input.disabled = true;
-            input.checked = false;
-            input.closest('label').querySelector('small').textContent = 'Unavailable';
-          }
+  // Every license card is its own POST form. Plans Polar has off sale, such as Founder after its 500 licenses, can't be bought.
+  const buyButtons = [...document.querySelectorAll('.license button[data-plan]')];
+  if (buyButtons.length) {
+    fetch(new URL('/availability', buyButtons[0].form.action), {referrerPolicy: 'no-referrer'})
+      .then(response => response.ok ? response.json() : Promise.reject())
+      .then(available => {
+        if (!Array.isArray(available)) return;
+        for (const button of buyButtons) {
+          if (available.includes(button.dataset.plan)) continue;
+          button.disabled = true;
+          button.textContent = 'Unavailable';
         }
-        const first = plans.find(input => !input.disabled);
-        if (!first || !available.length) {
-          status.textContent = 'Licenses aren’t on sale right now. The free trial is available.';
-          return;
+        if (buyButtons.every(button => button.disabled)) {
+          document.getElementById('sales-status').textContent = 'Licenses aren’t on sale right now. The free trial is available.';
         }
-        if (!plans.some(input => input.checked)) first.checked = true;
-        selectLicense();
-        button.hidden = false;
-        status.hidden = true;
-      }).catch(() => { status.textContent = 'Checkout is unavailable. Please try again later.'; });
+      }).catch(() => {});   // The list didn't load: leave the plans on sale, and Polar's checkout has the last word.
   }
 
   // "Watch the film" scrolls to the film and plays it with sound.
@@ -170,7 +146,7 @@
     }
   }
   // Confetti over the ShotBasket desk when its five are in.
-  var COLORS = ['#3D5BFF', '#8B3CF0', '#FF6B5A', '#FFB547', '#39B36A', '#4FC3F7'];
+  var COLORS = ['#0A62EE', '#FF6B5A', '#FFB547', '#39B36A', '#4FC3F7'];
   function celebrate(l) {
     l.party.textContent = '';
     for (var i = 0; i < 46; i++) {

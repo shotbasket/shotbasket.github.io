@@ -1,7 +1,6 @@
 /* Comparison and guide pages. White, ink and one blue. The headline sits in a screenshot selection; the rest is quiet. */
 :root{--paper:#fff;--ink:#14181d;--ink-2:#535c66;--line:#dfe3e7;--mist:#f2f5f6;--blue:#0a62ee;--pick:rgba(10,108,255,.07);--handle:#fff;
-  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color-scheme:light dark}
-@media(prefers-color-scheme:dark){:root{--paper:#111417;--ink:#f1f3f5;--ink-2:#a9b2bb;--line:#2c3238;--mist:#1a1e22;--blue:#5aa2ff;--pick:rgba(90,162,255,.12);--handle:#111417}}
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color-scheme:light}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.55 var(--font);-webkit-font-smoothing:antialiased}
 h1,h2,p,ul,ol,figure,blockquote,pre{margin:0;padding:0}video{display:block;max-width:100%}a{color:var(--blue)}
