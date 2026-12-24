@@ -21,6 +21,16 @@
         if (buyButtons.every(button => button.disabled)) {
           document.getElementById('sales-status').textContent = 'Licenses aren’t on sale right now. The free trial is available.';
         }
+        if (available.includes('founder')) {
+          const founder = document.querySelector('.license.founder');
+          founder.id = 'founder';
+          founder.style.scrollMarginTop = getComputedStyle(founder.closest('section')).scrollMarginTop;
+          const link = document.createElement('a');
+          link.href = '#founder';
+          link.textContent = 'Founder';
+          const price = founder.querySelector('.amount strong').textContent;
+          document.querySelector('.plus .note').replaceChildren(`Same features on 3 Macs for ${price} with `, link, '.');
+        }
       }).catch(() => {});   // The list didn't load: leave the plans on sale, and Polar's checkout has the last word.
   }
 
