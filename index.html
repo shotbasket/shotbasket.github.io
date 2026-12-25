@@ -30,6 +30,8 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/site.css?v=4bc99d2192">
 <link rel="stylesheet" href="assets/race.css?v=4bc99d2192">
+<style>.on-mac{display:none}@media(max-width:760px){.on-mac{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;width:100%;padding-top:14px;border-top:1px solid var(--line)}.on-mac p{width:100%}.on-mac [role]{flex:1;margin-top:14px;line-height:1.4}.on-mac .url{color:var(--ink);font-size:16px;overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
+.on-mac button{min-height:44px;margin-top:14px;padding:0 20px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);font:600 16px var(--font)}}.hero .on-mac{margin-top:18px;color:var(--ink-2);font-size:15px}</style>
 </head>
 <body class="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -43,6 +45,23 @@
         <p class="lede">Take as many screenshots as you need. They wait in your notch, in order. One <kbd>⌘V</kbd> drops them all into a chat or an email, each as its own file.</p>
         <div class="cta"><a class="buy" href="https://shotbasket-delivery.shotbasket.workers.dev/download/1.0-73">Download for Mac</a><a class="film-link" href="#film" data-play-film><i></i>Watch the film</a></div>
         <ul class="micro"><li>Free for 7 days</li><li>One-time purchase</li><li>Works offline</li></ul>
+        <div class="on-mac"><p>On your phone? Open this page on your Mac:</p><p class="url">https://shotbasket.com/</p><button type="button" hidden>Copy link</button><p role="status"></p></div><script>
+(() => {
+  const box = document.querySelector('.on-mac'), url = box.querySelector('.url'), button = box.querySelector('button'), said = box.querySelector('[role=status]');
+  if (!navigator.clipboard) return;
+  button.hidden = false;
+  button.addEventListener('click', async () => {
+    said.textContent = '';
+    try {
+      await navigator.clipboard.writeText(url.textContent);
+      said.textContent = 'Link copied. Send it to yourself to open on your Mac.';
+    } catch {
+      getSelection().selectAllChildren(url);
+      said.textContent = 'Couldn’t copy. Press and hold the link above.';
+    }
+  });
+})();
+</script>
       </div>
     </div>
     <div class="bezel"><video class="clip hero-clip" muted loop playsinline preload="none" poster="assets/clips/capture-genie-en.jpg?v=350e55337b" aria-label="A screenshot of a design app flies into the notch, which drops a strip titled Capture added with three captures."><source src="assets/clips/capture-genie-en.mp4?v=e6f67f1fd2" type="video/mp4"></video></div>
