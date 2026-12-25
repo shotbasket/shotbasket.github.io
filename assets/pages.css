@@ -30,6 +30,8 @@ thead th,thead td{border-top:0;font-weight:650;font-size:18px}tbody th{font-weig
 blockquote{border-left:3px solid var(--blue);padding:4px 0 4px 18px;max-width:40em}
 pre{background:var(--mist);border-radius:10px;padding:16px 18px;overflow-x:auto;font:400 15px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace}
 .shot video{width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--mist);border-radius:16px}.shot video[poster*="editor"]{aspect-ratio:3/2}.shot figcaption{margin-top:12px;font-size:16px;color:var(--ink-2)}
+.demo{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:20px 32px;align-items:start}.split>div>.demo{margin-top:24px}.demo video{width:100%;height:auto;aspect-ratio:9/16;background:var(--mist);border-radius:16px}
+.demo figcaption>p{font-size:16px;color:var(--ink-2)}.demo details{margin:18px 0 24px;padding:14px 0;border-top:1px solid var(--line)}.demo ol,.demo details p{margin-top:8px;font-size:16px;color:var(--ink-2)}.demo .get .button{color:#fff}
 details{border-bottom:1px solid var(--line);padding:17px 0}.split>div>details{margin:0}details:first-child{padding-top:3px}
 summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}summary::-webkit-details-marker{display:none}
 summary::after{content:"+";color:var(--blue);font-size:23px;line-height:1.1}details[open] summary::after{content:"–"}details p{margin-top:8px;color:var(--ink-2)}
@@ -54,8 +56,8 @@ main>.near{padding-top:clamp(32px,4vw,52px)}
 .versus .ours{background:var(--pick);color:var(--ink);padding-left:20px}.versus tbody .ours{font-weight:550}.versus thead .ours{background:#0a62ee;color:#fff;border-radius:12px 12px 0 0;font-size:20px}.versus tbody tr:last-child .ours{border-radius:0 0 12px 12px}.versus .ours+*{padding-left:24px}
 .yes::before{content:"";display:inline-block;width:.5em;height:.26em;margin:0 .42em .22em .1em;border:solid var(--blue);border-width:0 0 2.4px 2.4px;transform:rotate(-45deg)}
 .ours th,.ours td{background:var(--pick)}.ours th{padding-left:12px}
-@media(max-width:760px){.wrap{width:calc(100% - 40px)}.split,.index a{grid-template-columns:minmax(0,1fr)}.bar nav{gap:18px}.bar .hide{display:none}
+@media(max-width:760px){.wrap{width:calc(100% - 40px)}.split,.index a,.demo{grid-template-columns:minmax(0,1fr)}.demo video{max-width:300px;margin-inline:auto}.bar nav{gap:18px}.bar .hide{display:none}
   /* Each row becomes its own small list, so nothing scrolls sideways. */
   .versus thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.versus,.versus tbody,.versus tr,.versus th,.versus td{display:block}
   .versus tr{border-top:1px solid var(--line);padding:14px 0}.versus tbody th,.versus tbody td{border:0;padding:0}.versus tbody th{margin-bottom:6px}.versus tbody td{padding-top:5px}.say,.why,.swap{grid-template-columns:minmax(0,1fr)}.versus tbody td.ours{margin:0 0 6px;padding:9px 12px;border-radius:9px}.versus .ours+*{padding-left:12px}.versus tbody td+td{padding-left:12px}.versus td::before{content:attr(data-col) ": ";color:var(--ink);font-weight:500}}
-@media print{.bar nav,.shot,.try,.more,.foot{display:none}}
+@media print{.bar nav,.shot,.demo video,.demo .get,.try,.more,.foot{display:none}}
