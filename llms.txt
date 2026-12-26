@@ -4,7 +4,7 @@
 
 - Captures wait in the Mac's notch, in order. You can reorder, edit or remove any of them before you paste.
 - Any app or web page that accepts files when you paste can receive them. ShotBasket never presses Send.
-- To paste only one capture, press ⌃⌘V and its number, then ⌘V.
+- To paste only one capture, press ⌃⌘V and its number. Press ⌘V only if ShotBasket says it was copied.
 - It needs macOS 13 or later. There is no iPhone or Windows version.
 - The Mac app does not connect to the internet. Screenshots stay on the Mac until you paste, drag or share them.
 
