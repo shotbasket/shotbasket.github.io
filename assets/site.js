@@ -9,29 +9,94 @@
   // Every license card is its own POST form. Plans Polar has off sale, such as Founder after its 500 licenses, can't be bought.
   const buyButtons = [...document.querySelectorAll('.license button[data-plan]')];
   if (buyButtons.length) {
-    fetch(new URL('/availability', buyButtons[0].form.action), {referrerPolicy: 'no-referrer'})
-      .then(response => response.ok ? response.json() : Promise.reject())
-      .then(available => {
-        if (!Array.isArray(available)) return;
+    const founder = buyButtons.find(button => button.dataset.plan === 'founder');
+    const labels = new Map(buyButtons.map(button => [button, button.textContent]));
+    const plusNote = document.querySelector('.plus .note');
+    const originalNote = plusNote?.textContent;
+    const hint = document.createElement('p');
+    hint.className = 'note';
+    hint.setAttribute('role', 'status');
+    let pending = false;
+    let request;
+    founder?.form.addEventListener('submit', event => {
+      if (pending || founder.disabled) {
+        event.preventDefault();
+        event.stopPropagation();
+        return;
+      }
+      pending = true;
+      request.abort();
+      founder.disabled = true;
+      founder.textContent = 'Opening checkout…';
+      const back = document.createElement('a');
+      // Change the URL before the fragment so the browser makes a fresh GET.
+      back.href = location.search ? '/#price' : '/?return=pricing#price';
+      back.textContent = 'Reopen pricing';
+      hint.replaceChildren('If checkout doesn’t open, return to pricing without resubmitting. ', back);
+      founder.form.prepend(hint);
+    });
+
+    async function checkStock() {
+      if (request) {
+        request.abort();
         for (const button of buyButtons) {
-          if (available.includes(button.dataset.plan)) continue;
-          button.disabled = true;
-          button.textContent = 'Unavailable';
+          button.disabled = false;
+          button.textContent = labels.get(button);
         }
-        if (buyButtons.every(button => button.disabled)) {
-          document.getElementById('sales-status').textContent = 'Licenses aren’t on sale right now. The free trial is available.';
-        }
-        if (available.includes('founder')) {
-          const founder = document.querySelector('.license.founder');
-          founder.id = 'founder';
-          founder.style.scrollMarginTop = getComputedStyle(founder.closest('section')).scrollMarginTop;
-          const link = document.createElement('a');
-          link.href = '#founder';
-          link.textContent = 'Founder';
-          const price = founder.querySelector('.amount strong').textContent;
-          document.querySelector('.plus .note').replaceChildren(`Same features on 3 Macs for ${price} with `, link, '.');
-        }
-      }).catch(() => {});   // The list didn't load: leave the plans on sale, and Polar's checkout has the last word.
+        document.getElementById('sales-status').textContent = '';
+        if (plusNote) plusNote.textContent = originalNote;
+      }
+      if (founder) {
+        hint.textContent = 'Founder availability is unconfirmed. If it was reserved, try another plan.';
+        founder.form.prepend(hint);
+        founder.textContent = 'Check availability and continue to checkout';
+        founder.style.whiteSpace = 'normal';
+        founder.disabled = pending;
+      }
+      const controller = new AbortController();
+      request = controller;
+      let available;
+      try {
+        const response = await fetch(new URL('/availability', buyButtons[0].form.action), {
+          referrerPolicy: 'no-referrer', cache: 'no-store', signal: controller.signal
+        });
+        if (!response.ok) return;
+        available = await response.json();
+      } catch { return; }
+      if (controller.signal.aborted || !Array.isArray(available) ||
+          new Set(available).size !== available.length ||
+          !available.every(plan => ['founder', 'personal', 'plus', 'team'].includes(plan))) return;
+      if (founder) {
+        hint.remove();
+        founder.style.whiteSpace = '';
+        founder.textContent = labels.get(founder);
+        founder.disabled = pending;
+      }
+      for (const button of buyButtons) {
+        if (available.includes(button.dataset.plan)) continue;
+        button.disabled = true;
+        button.textContent = 'Unavailable';
+      }
+      if (!available.length) {
+        document.getElementById('sales-status').textContent = 'Licenses aren’t on sale right now. The free trial is available.';
+      }
+      if (founder && plusNote && available.includes('founder')) {
+        const card = document.querySelector('.license.founder');
+        card.id = 'founder';
+        card.style.scrollMarginTop = getComputedStyle(card.closest('section')).scrollMarginTop;
+        const link = document.createElement('a');
+        link.href = '#founder';
+        link.textContent = 'Founder';
+        const price = card.querySelector('.amount strong').textContent;
+        plusNote.replaceChildren(`Same features on 3 Macs for ${price} with `, link, '.');
+      }
+    }
+    checkStock();
+    window.addEventListener('pageshow', event => {
+      if (!event.persisted) return;
+      pending = false;
+      checkStock();
+    });
   }
 
   // "Watch the film" scrolls to the film and plays it with sound.
