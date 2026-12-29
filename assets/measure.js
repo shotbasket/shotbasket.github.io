@@ -5,6 +5,9 @@
   const WORKER = 'https://shotbasket-delivery.shotbasket.workers.dev';
   // Each pattern matches a referring host ("www.reddit.com") or a utm_source value ("reddit"). The first match wins.
   const SOURCES = [
+    ['supportdriven', /^(supportdriven|supportdriven\.slack\.com)$/],
+    ['devto', /^(devto|dev\.to)$/],
+    ['ministryoftesting', /^(ministryoftesting|club\.ministryoftesting\.com)$/],
     ['ai', /(^|\.)(chatgpt|openai|perplexity|claude|gemini|copilot|grok)(\.|$)/],
     ['google', /^(www\.)?google(\.|$)/],
     ['search', /(^|\.)(bing|duckduckgo|yahoo|yandex|ecosia|brave|startpage|qwant|kagi)(\.|$)/],
